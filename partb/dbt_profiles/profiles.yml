@@ -1,0 +1,7 @@
+assignment1_partb:
+  outputs:
+    dev:
+      type: duckdb
+      path: /Users/lizhengtao/Desktop/MLops/assignment1/partb/partb.duckdb
+      threads: 4
+  target: dev

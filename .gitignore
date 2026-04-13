@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
+*.pyc
+
+# Local data and build artifacts that are intentionally omitted from this GitHub version
+data/
+versioning/
+partb/partb.duckdb
+partb/dbt_project/logs/

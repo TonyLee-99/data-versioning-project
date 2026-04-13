@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Part B Slide Content</title>
+  <style>
+    :root {
+      --navy: #17324d;
+      --green: #136f63;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --line: #d8e1ea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #eef3f7 0%, #f8fbfd 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .hero {
+      background: var(--navy);
+      color: white;
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 16px 40px rgba(23, 50, 77, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #d7e4ef;
+    }
+
+    .slide {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 26px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e7f5f2;
+      color: var(--green);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      color: var(--navy);
+    }
+
+    .sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      color: var(--green);
+      font-size: 1.05rem;
+    }
+
+    ul {
+      padding-left: 22px;
+      margin-top: 8px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    .caption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #f7fbfc;
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      color: var(--muted);
+    }
+
+    code {
+      background: #f3f5f7;
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Part B Deliverables</h1>
+      <p>This page organizes the required Part B content into two slide-ready sections: one for reporting insights and one for the lineage diagram built from the dbt workflow.</p>
+    </section>
+
+    <section class="slide">
+      <div class="tag">Deliverable 1</div>
+      <h2>Reporting Analysis and Insights</h2>
+      <p class="sub">Submit the report(s) and insights in 1 slide</p>
+
+      <h3>Dataset and Method</h3>
+      <p>This analysis uses the cleaned athletes dataset <code>v2</code>. Instead of building a prediction model, Part B focuses only on descriptive reporting analysis using dbt reporting tables created from the cleaned source data.</p>
+
+      <h3>Key Insights</h3>
+      <ul>
+        <li><strong>Top region by average total_lift:</strong> South Central at 1049.89 lbs.</li>
+        <li><strong>Strongest age/gender segment:</strong> Male athletes aged 25-29, averaging 1190.19 lbs.</li>
+        <li><strong>Top training background by average total_lift:</strong> Athletes who played professional sports, averaging 1133.72 lbs.</li>
+        <li>The cleaned v2 dataset supports stable descriptive reporting because unrealistic and incomplete records were removed before analysis.</li>
+      </ul>
+
+      <div class="grid-2">
+        <div>
+          <img src="./figures/top_regions_by_avg_total_lift.png" alt="Top regions by average total lift" />
+          <div class="caption">Top 10 regions by average total_lift.</div>
+        </div>
+        <div>
+          <img src="./figures/avg_total_lift_by_age_band.png" alt="Average total lift by age band and gender" />
+          <div class="caption">Average total_lift by age band and gender.</div>
+        </div>
+      </div>
+
+      <div class="note">
+        Suggested slide close: descriptive analytics shows that lifting performance varies meaningfully across geography, age, gender, and prior sports background, and those patterns can be reproduced from the same reporting pipeline.
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="tag">Deliverable 2</div>
+      <h2>Data Lineage Diagram</h2>
+      <p class="sub">Submit the data lineage diagram in 1 slide</p>
+
+      <h3>Tool Used</h3>
+      <p>The lineage workflow was built with <strong>dbt-core</strong> and <strong>dbt-duckdb</strong>. The dbt project defines the reporting flow from the source seed to the staging layer and then to the final reporting marts.</p>
+
+      <h3>Lineage Explanation</h3>
+      <ul>
+        <li><strong>Seed:</strong> <code>athletes_v2.csv</code> is loaded into DuckDB as the source table.</li>
+        <li><strong>Staging model:</strong> <code>stg_athletes_v2</code> standardizes columns and adds reporting fields such as <code>age_band</code>.</li>
+        <li><strong>Reporting marts:</strong> separate summary tables are created for age bands, regions, and training background.</li>
+        <li>This structure clearly highlights the data source, transformations, and how the data is used for reporting analysis.</li>
+      </ul>
+
+      <img src="./figures/partb_lineage_diagram.png" alt="Part B lineage diagram" />
+      <div class="caption">Lineage generated from the dbt-based reporting workflow: source seed to staging model to final report tables.</div>
+
+      <div class="note">
+        Suggested slide close: the lineage diagram makes the reporting pipeline auditable, because each report table can be traced back to the cleaned source dataset through an explicit transformation layer.
+      </div>
+    </section>
+  </div>
+</body>
+</html>

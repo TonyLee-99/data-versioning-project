@@ -1,0 +1,14 @@
+{
+  "outputs": {
+    "age_band_chart": "/Users/lizhengtao/Desktop/MLops/assignment1/partb/reports/figures/avg_total_lift_by_age_band.png",
+    "region_chart": "/Users/lizhengtao/Desktop/MLops/assignment1/partb/reports/figures/top_regions_by_avg_total_lift.png",
+    "background_chart": "/Users/lizhengtao/Desktop/MLops/assignment1/partb/reports/figures/background_avg_total_lift.png",
+    "lineage_diagram": "/Users/lizhengtao/Desktop/MLops/assignment1/partb/reports/figures/partb_lineage_diagram.png"
+  },
+  "insights": [
+    "Top region by average total_lift: South Central (1049.89 lbs).",
+    "The strongest age/gender segment is Male athletes aged 25-29 with an average total_lift of 1190.19 lbs.",
+    "Training background with the highest average total_lift is I played professional sports (1133.72 lbs).",
+    "The reporting pipeline separates source data, staging logic, and reporting marts, making the descriptive analysis reproducible and easy to audit."
+  ]
+}

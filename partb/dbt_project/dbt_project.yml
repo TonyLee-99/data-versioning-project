@@ -1,0 +1,28 @@
+name: "assignment1_partb"
+version: "1.0.0"
+config-version: 2
+
+profile: "assignment1_partb"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  assignment1_partb:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  assignment1_partb:
+    athletes_v2:
+      +quote_columns: false

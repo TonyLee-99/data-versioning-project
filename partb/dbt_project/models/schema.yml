@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: athletes_v2
+    description: Cleaned athletes dataset used as the reporting-analysis input for Part B.
+
+models:
+  - name: stg_athletes_v2
+    description: Staging layer that standardizes key fields and derives reporting-friendly age bands.
+  - name: rpt_age_band_summary
+    description: Descriptive report table summarizing performance by age band and gender.
+  - name: rpt_region_summary
+    description: Descriptive report table summarizing athlete count and lift performance by region.
+  - name: rpt_background_summary
+    description: Descriptive report table summarizing total_lift by training background.
